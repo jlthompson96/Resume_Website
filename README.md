@@ -36,9 +36,9 @@ My resume, reimagined as a cyberpunk terminal. Neon cyan and magenta on a deep-s
 - **Transmission Hub.** A contact form that emails me directly through EmailJS, plus one-click copy buttons for email, LinkedIn, and GitHub. No backend needed.
 - **Neural Network.** LinkedIn, GitHub, and email, each with a copy button.
 
-A sticky navigation bar jumps to any section and highlights the section currently in view. On phones it collapses into a slide-out drawer.
+A sticky navigation bar jumps to any section and highlights the section currently in view. On phones it collapses into a slide-out drawer. The terminal button, `Ctrl+K` / `Cmd+K`, or `` ` `` opens an interactive overlay with commands such as `help`, `open atlas`, `filter React`, and `resume`. A floating **Ask about Joey** chat answers questions from the same portfolio data, with no API key required.
 
-**Recruiter Mode** switches the page to a high-contrast professional layout with no neon flicker or pulse. The choice is saved in the browser. **UI sounds** are off by default; turn them on from the navigation bar for subtle hover and click tones. Printing or saving as PDF uses a clean, ink-friendly layout that hides the nav bar, contact form, and decorative backgrounds.
+**Recruiter Mode** switches the page to a high-contrast professional layout with no neon flicker or pulse. The choice is saved in the browser. **UI sounds** are off by default; turn them on from the navigation bar for subtle hover and click tones. Printing or saving as PDF uses a clean, ink-friendly layout that hides the nav bar, contact form, terminal, chat widget, and decorative backgrounds.
 
 ## Screenshots
 
@@ -74,7 +74,9 @@ One page, bundled with Vite. `App.js` sets up the MUI theme and stacks the secti
 flowchart TD
     D[("src/data.js<br/>experiences · projects<br/>education · certifications")]
     T["MUI theme<br/>Cyberpunk or Recruiter Mode"]
-    App["App.js"] --> Nav["Navigation<br/>sticky bar · mobile drawer<br/>Recruiter Mode · UI sounds"]
+    App["App.js"] --> Nav["Navigation<br/>sticky bar · mobile drawer<br/>Recruiter Mode · UI sounds · terminal"]
+    App --> Term["Terminal overlay<br/>Ctrl+K · commands"]
+    App --> Chat["Ask about Joey<br/>grounded Q&A"]
     App --> H["Header<br/>Preview Resume · Download Resume ▾"]
     App --> S["Skills Interface<br/>click to filter"]
     App --> C["Certification Vault"]
@@ -89,6 +91,7 @@ flowchart TD
     H -- "PDF / DOCX" --> PUB["public/Joseph_Thompson_Resume.*"]
     X -- "emailjs.send()" --> EJ["📨 EmailJS → my inbox"]
     P -- "GET /api/github-stats" --> GH["GitHub REST API<br/>allowlisted portfolio repos"]
+    Chat -- "POST /api/ask-joey" --> ASK["Local grounded answers<br/>optional LLM if OPENAI_API_KEY is set"]
 ```
 
 ### The look
@@ -131,7 +134,8 @@ To change the content, edit `src/data.js`. To swap the downloadable resume, repl
 ```
 index.html                 # Vite entry HTML
 api/
-└── github-stats.js        # Cached GitHub metadata for allowlisted portfolio repos
+├── github-stats.js        # Cached GitHub metadata for allowlisted portfolio repos
+└── ask-joey.js            # Grounded Q&A; uses an LLM only when OPENAI_API_KEY is set
 public/
 └── Joseph_Thompson_Resume.pdf / .docx   # Download Resume targets
 src/
@@ -139,7 +143,7 @@ src/
 ├── data.js              # Resume content: experience, projects, education, certifications
 ├── index.css            # Theme tokens, pulse, flicker, print, and reveal styles
 └── components/
-    ├── Navigation.js    # Sticky nav, active section, Recruiter Mode, UI sounds
+    ├── Navigation.js    # Sticky nav, active section, Recruiter Mode, UI sounds, terminal
     ├── Header.js        # Name, title, resume preview and download menu
     ├── Skills.js        # Skills Interface and click-to-filter chips
     ├── Certifications.js
@@ -152,7 +156,9 @@ src/
     ├── SocialLinks.js   # Neural Network and copy links
     ├── FilterBanner.js  # Active skill-filter summary
     ├── ContactLinks.js  # Shared email / LinkedIn / GitHub copy rows
-    └── CopyButton.js    # One-click copy with Copied! feedback
+    ├── CopyButton.js    # One-click copy with Copied! feedback
+    ├── TerminalOverlay.js  # Command palette for keyboard, mouse, and mobile
+    └── AskJoeyChat.js      # Floating grounded chat widget
 ```
 
 ## Acknowledgments

@@ -15,83 +15,24 @@ import {
 } from 'react-icons/si';
 import { GrOracle } from 'react-icons/gr';
 import { TbBrandOpenai } from 'react-icons/tb';
+import { skills } from '../data';
 import { useSkillFilter } from '../context/SkillFilterContext';
 import FilterBanner from './FilterBanner';
 
-const skills = [
-    {
-        name: 'Java',
-        url: 'https://docs.oracle.com/en/java/javase/17/docs/api/',
-        icon: <FaJava />,
-        tooltip: 'Advanced Java programming with modern features',
-    },
-    {
-        name: 'React.js',
-        url: 'https://reactjs.org/docs/getting-started.html',
-        icon: <SiReact />,
-        tooltip: 'Building dynamic UIs with React',
-    },
-    {
-        name: 'Spring Framework',
-        url: 'https://docs.spring.io/spring-framework/docs/6.0.x/reference/html/',
-        icon: <SiSpring />,
-        tooltip: 'Enterprise-grade backend development',
-    },
-    {
-        name: 'Oracle DB',
-        url: 'https://docs.oracle.com/en/database/',
-        icon: <GrOracle />,
-        tooltip: 'Enterprise database management expertise',
-    },
-    {
-        name: 'MongoDB',
-        url: 'https://docs.mongodb.com/',
-        icon: <SiMongodb />,
-        tooltip: 'NoSQL database expertise',
-    },
-    {
-        name: 'Kubernetes',
-        url: 'https://kubernetes.io/docs/home/',
-        icon: <SiKubernetes />,
-        tooltip: 'Container orchestration expertise',
-    },
-    {
-        name: 'OpenShift',
-        url: 'https://docs.openshift.com/',
-        icon: <SiRedhatopenshift />,
-        tooltip: 'Cloud-native development with OpenShift',
-    },
-    {
-        name: 'Jenkins',
-        url: 'https://www.jenkins.io/doc/',
-        icon: <SiJenkins />,
-        tooltip: 'CI/CD pipeline automation',
-    },
-    {
-        name: 'GitHub Actions',
-        url: 'https://docs.github.com/en/actions',
-        icon: <SiGithubactions />,
-        tooltip: 'Automated workflows with GitHub Actions',
-    },
-    {
-        name: 'Harness',
-        url: 'https://docs.harness.io/',
-        icon: <SiRocket />,
-        tooltip: 'Continuous delivery with Harness',
-    },
-    {
-        name: 'Splunk',
-        url: 'https://docs.splunk.com/Documentation',
-        icon: <SiSplunk />,
-        tooltip: 'Log analysis and monitoring',
-    },
-    {
-        name: 'Generative AI',
-        url: 'https://openai.com/research/generative-models',
-        icon: <TbBrandOpenai />,
-        tooltip: 'Exploring AI-driven development',
-    }
-];
+const skillIcons = {
+    Java: <FaJava />,
+    'React.js': <SiReact />,
+    'Spring Framework': <SiSpring />,
+    'Oracle DB': <GrOracle />,
+    MongoDB: <SiMongodb />,
+    Kubernetes: <SiKubernetes />,
+    OpenShift: <SiRedhatopenshift />,
+    Jenkins: <SiJenkins />,
+    'GitHub Actions': <SiGithubactions />,
+    Harness: <SiRocket />,
+    Splunk: <SiSplunk />,
+    'Generative AI': <TbBrandOpenai />,
+};
 
 function Skills() {
     const { selectedSkills, toggleSkill } = useSkillFilter();
@@ -136,7 +77,7 @@ function Skills() {
                             >
                                 <Tooltip title={selected ? `Clear ${skill.name} filter` : `Filter by ${skill.name}`} arrow placement="top">
                                     <Chip
-                                        icon={skill.icon}
+                                        icon={skillIcons[skill.name]}
                                         label={skill.name}
                                         clickable
                                         onClick={() => toggleSkill(skill.name)}

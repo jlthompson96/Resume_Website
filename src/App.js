@@ -9,8 +9,11 @@ import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Education from './components/Education';
 import Reveal from './components/Reveal';
+import TerminalOverlay from './components/TerminalOverlay';
+import AskJoeyChat from './components/AskJoeyChat';
 import { AppPreferencesProvider, useAppPreferences } from './context/AppPreferencesContext';
 import { SkillFilterProvider } from './context/SkillFilterContext';
+import { PortfolioUiProvider } from './context/PortfolioUiContext';
 import { cyberpunkTheme, recruiterTheme } from './theme';
 
 const sectionSx = { scrollMarginTop: '88px' };
@@ -26,7 +29,7 @@ function AppShell() {
             <Container
                 maxWidth="lg"
                 className="print-root"
-                sx={{ position: 'relative', overflow: 'hidden' }}
+                sx={{ position: 'relative', overflow: 'hidden', pb: { xs: 10, sm: 8 } }}
             >
                 <Box
                     className="decorative-bg"
@@ -80,6 +83,8 @@ function AppShell() {
                     </Reveal>
                 </Box>
             </Container>
+            <TerminalOverlay />
+            <AskJoeyChat />
         </ThemeProvider>
     );
 }
@@ -88,7 +93,9 @@ function App() {
     return (
         <AppPreferencesProvider>
             <SkillFilterProvider>
-                <AppShell />
+                <PortfolioUiProvider>
+                    <AppShell />
+                </PortfolioUiProvider>
             </SkillFilterProvider>
         </AppPreferencesProvider>
     );

@@ -41,7 +41,15 @@ function Education() {
                     </Typography>
                     <Typography sx={{ color: 'var(--color-secondary)' }}>{edu.institution}</Typography>
                     <Typography sx={{ color: 'var(--color-text-secondary)' }}>{edu.period}</Typography>
-                    {edu.details && <Box sx={{ mt: 1, color: 'var(--color-text)' }}>{edu.details}</Box>}
+                    {edu.highlights?.length ? (
+                        <Box sx={{ mt: 1, color: 'var(--color-text)' }}>
+                            <ul>
+                                {edu.highlights.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                        </Box>
+                    ) : null}
                 </Box>
             ))}
         </Box>

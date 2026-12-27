@@ -67,8 +67,11 @@ export function AppPreferencesProvider({ children }) {
             recruiterMode: themeMode === 'recruiter',
             toggleRecruiterMode: () =>
                 setThemeMode((mode) => (mode === 'recruiter' ? 'cyberpunk' : 'recruiter')),
+            setThemeMode: (mode) =>
+                setThemeMode(mode === 'recruiter' ? 'recruiter' : 'cyberpunk'),
             soundEnabled,
             toggleSound: () => setSoundEnabled((enabled) => !enabled),
+            setSoundEnabled,
             reducedMotion,
             motionEnabled: themeMode !== 'recruiter' && !reducedMotion,
         }),
