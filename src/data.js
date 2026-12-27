@@ -103,6 +103,8 @@ export const experiences = [
     },
 ];
 
+export const GITHUB_OWNER = 'jlthompson96';
+
 export const projects = [
     {
         id: 'atlas',
@@ -111,6 +113,25 @@ export const projects = [
         technologies: ['Python 3.13', 'Svelte', 'TypeScript', 'Vite', 'Raspberry Pi 5', 'WireGuard', 'LM Studio', 'SQLite'],
         skillTags: ['Python 3.13', 'Svelte', 'TypeScript', 'Vite', 'Raspberry Pi 5', 'WireGuard', 'LM Studio', 'SQLite', 'Generative AI', 'LLM'],
         github: 'https://github.com/jlthompson96/ATLAS',
+        repo: 'ATLAS',
+        live: null,
+        deepDive: {
+            overview: "ATLAS is a single-user, privacy-first voice assistant with a cinematic HUD. A Raspberry Pi 5 stays on and holds every secret. A Windows desktop runs the local language model and is reached over WireGuard. Speech stays local: there is no cloud speech, hosted LLM, or telemetry.",
+            highlights: [
+                'Raspberry Pi 5 is the always-on trust anchor and holds credentials for each service.',
+                'Windows desktop runs LM Studio and atlas-hostd; the Pi can wake it on demand.',
+                'Svelte, TypeScript, and Vite power the paired HUD served from the Pi.',
+                'Tap-to-talk voice uses the browser microphone; transcription and speech run on the Pi.',
+                'SQLite stores durable local memory on the Pi.',
+                'Default-deny egress: only the allowlisted egress service is meant to reach the internet.',
+            ],
+            architecture: [
+                'Browser HUD connects to atlas-ui on the Pi over TLS with a paired device token.',
+                'atlas-core orchestrates policy, queues, and the LM Studio link over WireGuard.',
+                'LM Studio on the Windows desktop is bound to the WireGuard interface.',
+                'Reader services handle untrusted content; approved writes go through a separate executor.',
+            ],
+        },
     },
     {
         id: 'holocronai',
@@ -119,6 +140,25 @@ export const projects = [
         technologies: ['React 19', 'TypeScript', 'Vite', 'CSS', 'LM Studio', 'Ollama'],
         skillTags: ['React 19', 'TypeScript', 'Vite', 'CSS', 'LM Studio', 'Ollama', 'Generative AI', 'LLM'],
         github: 'https://github.com/jlthompson96/HolocronAI',
+        repo: 'HolocronAI',
+        live: null,
+        deepDive: {
+            overview: "HolocronAI is a Star Wars–themed chat client for locally hosted LLMs. It talks to an OpenAI-compatible server such as LM Studio or Ollama and runs entirely in the browser. There is no backend; chats, personas, and settings stay in localStorage.",
+            highlights: [
+                'Built-in personas include Oracle, Yoda, Obi-Wan, Vader, and R2-D2, each with its own system prompt.',
+                'Custom personas can be created, edited, and deleted, including a generated system prompt from the local model.',
+                'Replies stream token by token and render as Markdown, with time-to-first-token and tokens-per-second stats.',
+                'Faction themes restyle the UI as the Jedi Order, Sith Empire, Rebel Alliance, or Galactic Republic.',
+                'Debate Arena lets two personas argue a topic; Missions is a text adventure with the model as Game Master.',
+                'The Holocron Archive saves conversations for later restore.',
+            ],
+            architecture: [
+                'The React 19 + TypeScript + Vite app runs only in the browser.',
+                'Chat uses POST /v1/chat/completions with streaming SSE against the local model server.',
+                'GET /v1/models fills the per-persona model picker.',
+                'In development, Vite proxies /v1 so LM Studio can be used without extra CORS setup.',
+            ],
+        },
     },
     {
         id: 'space-exploration',
@@ -127,6 +167,22 @@ export const projects = [
         technologies: ['React', 'Node.js', 'Axios', 'NASA API', 'Material UI'],
         skillTags: ['React', 'Node.js', 'Axios', 'NASA API', 'Material UI'],
         github: 'https://github.com/jlthompson96/Space_Exploration',
+        repo: 'Space_Exploration',
+        live: 'https://space-exploration-roan.vercel.app/',
+        deepDive: {
+            overview: "Space Exploration is a web app that brings NASA's publicly available data into one place: the Astronomy Picture of the Day, Curiosity rover photos from Mars, and NASA news releases.",
+            highlights: [
+                'Astronomy Picture of the Day shows NASA\'s daily image or inline video, with title, date, and explanation.',
+                'Mars Rover Photos displays a grid of Curiosity images labeled with camera and Earth date.',
+                'NASA News lists recent news releases from the official RSS feed, with links to the full story.',
+                'The UI uses a dark Material UI theme and collapses navigation into a drawer on small screens.',
+            ],
+            architecture: [
+                'The browser app requests planetary/apod and Mars rover photo data from api.nasa.gov.',
+                'NASA news is read from the nasa.gov news-release RSS feed and rendered as cards.',
+                'Axios is used for HTTP requests; Material UI provides the layout and theme.',
+            ],
+        },
     },
     {
         id: '9erpark',
@@ -135,6 +191,23 @@ export const projects = [
         technologies: ['Swift', 'SwiftUI'],
         skillTags: ['Swift', 'SwiftUI'],
         github: 'https://github.com/jlthompson96/9erPark',
+        repo: '9erPark',
+        live: null,
+        deepDive: {
+            overview: "9erPark is an iOS app for UNC Charlotte that shows live parking deck availability and helps students find a deck. It was the Computer Science capstone project: a Swift app using real-time APIs, SwiftUI, and RESTful web services, refined with user testing.",
+            highlights: [
+                'Shows live parking deck availability on the UNC Charlotte campus.',
+                'Lets a student pick a building and be directed to a parking deck using current availability.',
+                'Displays live parking stats for campus decks.',
+                'Uses Swift and SwiftUI, with RESTful web services for live data retrieval.',
+                'Campus parking data access required a middleware server to handle the school feed.',
+            ],
+            architecture: [
+                'The iOS client is written in Swift with a SwiftUI interface.',
+                'Live occupancy comes from UNC Charlotte parking data through RESTful services.',
+                'A middleware server was used so the app could reach the campus parking feed.',
+            ],
+        },
     },
     {
         id: 'bullrun',
@@ -143,9 +216,28 @@ export const projects = [
         technologies: ['React', 'Node.js', 'Axios', 'Material UI', 'MongoDB', 'Polygon.io API', 'Spring Boot'],
         skillTags: ['React', 'Node.js', 'Axios', 'Material UI', 'MongoDB', 'Polygon.io API', 'Spring Boot'],
         github: 'https://github.com/jlthompson96/BullRun_Frontend',
+        repo: 'BullRun_Frontend',
+        live: 'https://bull-run-frontend.vercel.app',
+        deepDive: {
+            overview: "BullRun is a full-stack app for managing a financial portfolio and building financial literacy. The React frontend talks to a Spring Boot backend that stores portfolio data in MongoDB and loads market data from providers including Polygon.io.",
+            highlights: [
+                'Stock Search looks up a ticker for price, daily change, previous close, and company profile details.',
+                'Portfolio lists holdings with shares owned and current value, and supports add, update, and remove.',
+                'Learning Center covers stock market basics, compound interest, P/E ratio, dividend yield, fair value, and future value.',
+                'News loads recent headlines for a ticker.',
+                'A dashboard ties the portfolio, search, learning, and news views together.',
+            ],
+            architecture: [
+                'The React + Material UI frontend calls backend routes for stock data and users.',
+                'The Spring Boot backend stores the portfolio in MongoDB.',
+                'Market data comes from providers including Polygon.io; Axios handles HTTP from the client.',
+            ],
+        },
     },
     // Add more projects
 ];
+
+export const PORTFOLIO_GITHUB_REPOS = projects.map((project) => project.repo);
 
 export const contactLinks = {
     email: 'joeythompson1014@gmail.com',
