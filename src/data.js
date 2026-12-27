@@ -78,18 +78,35 @@ export const experiences = [
 
 export const projects = [
     {
+        id: 'atlas',
+        name: 'ATLAS',
+        description: "A single-user, privacy-first voice assistant with a cinematic HUD. A Raspberry Pi 5 holds all secrets while a Windows desktop runs a local LLM over WireGuard, with no cloud speech, hosted LLM, or telemetry.",
+        technologies: ['Python 3.13', 'Svelte', 'TypeScript', 'Vite', 'Raspberry Pi 5', 'WireGuard', 'LM Studio', 'SQLite'],
+        github: 'https://github.com/jlthompson96/ATLAS',
+    },
+    {
+        id: 'holocronai',
+        name: 'HolocronAI',
+        description: "A Star Wars–themed chat client for locally hosted LLMs that runs entirely in the browser with no backend.",
+        technologies: ['React 19', 'TypeScript', 'Vite', 'CSS', 'LM Studio', 'Ollama'],
+        github: 'https://github.com/jlthompson96/HolocronAI',
+    },
+    {
+        id: 'space-exploration',
         name: 'Space Exploration',
         description: "A web app to show various data provided by NASA's various publicly available APIs.",
         technologies: ['React', 'Node.js', 'Axios', 'NASA API', 'Material UI'],
         github: 'https://github.com/jlthompson96/Space_Exploration',
     },
     {
+        id: '9erpark',
         name: '9erPark',
         description: "An iOS app that allows users to view live parking deck availability on the UNC Charlotte Campus.",
         technologies: ['Swift', 'SwiftUI'],
         github: 'https://github.com/jlthompson96/9erPark',
     },
     {
+        id: 'bullrun',
         name: 'BullRun',
         description: "A full stack application to manage financial portfolios and provide financial literacy to users.",
         technologies: ['React', 'Node.js', 'Axios', 'Material UI', 'MongoDB', 'Polygon.io API', 'Spring Boot'],

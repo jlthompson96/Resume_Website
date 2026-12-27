@@ -32,7 +32,7 @@ My resume, reimagined as a cyberpunk terminal. Neon cyan and magenta on a deep-s
 - **Certification Vault.** Certifications with a link to each credential. Currently Microsoft Certified: Azure Fundamentals (AZ-900).
 - **Experience Matrix.** Every role, grouped by company, with dates and highlights: Wells Fargo (Senior Software Engineer, Software Engineer, Technology Analyst) and Greenway Chemical Systems & Services (IT Systems Administrator).
 - **Knowledge Core.** B.A. in Computer Science from UNC Charlotte, including the 9erPark capstone.
-- **Project Grid.** Glowing cards for Space Exploration, 9erPark and BullRun, each with its tech stack and a GitHub link.
+- **Project Grid.** Glowing cards for ATLAS, HolocronAI, Space Exploration, 9erPark and BullRun, each with its tech stack and a GitHub link.
 - **Transmission Hub.** A contact form that emails me directly through EmailJS. No backend needed.
 - **Neural Network.** LinkedIn and GitHub.
 
@@ -43,7 +43,7 @@ A sticky navigation bar jumps to any section. On phones it collapses into a slid
 <table>
   <tr>
     <td width="50%"><img src="docs/assets/screenshots/skills-certs.png" alt="Skills Interface chips and the Certification Vault"></td>
-    <td width="50%"><img src="docs/assets/screenshots/projects.png" alt="Project Grid with Space Exploration, 9erPark and BullRun cards"></td>
+    <td width="50%"><img src="docs/assets/screenshots/projects.png" alt="Project Grid with ATLAS, HolocronAI, Space Exploration, 9erPark and BullRun cards"></td>
   </tr>
   <tr>
     <td align="center"><b>Skills Interface</b> and <b>Certification Vault</b></td>
