@@ -63,6 +63,8 @@ describe('github-stats handler', () => {
 
         expect(res.statusCode).toBe(200);
         expect(res.headers['Cache-Control']).toBe('public, s-maxage=3600, stale-while-revalidate=86400');
+        expect(res.headers['CDN-Cache-Control']).toBe('public, s-maxage=3600, stale-while-revalidate=86400');
+        expect(res.headers['Vercel-CDN-Cache-Control']).toBe('public, s-maxage=3600, stale-while-revalidate=86400');
         expect(Object.keys(res.body.repos)).toEqual(ALLOWED_REPOS);
         expect(res.body.repos.ATLAS).toEqual({
             name: 'ATLAS',

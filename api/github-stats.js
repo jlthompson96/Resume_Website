@@ -13,6 +13,8 @@ const GITHUB_API = 'https://api.github.com';
 
 function sendJson(res, status, body) {
     res.setHeader('Cache-Control', CACHE_CONTROL);
+    res.setHeader('CDN-Cache-Control', CACHE_CONTROL);
+    res.setHeader('Vercel-CDN-Cache-Control', CACHE_CONTROL);
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     if (typeof res.status === 'function') {
         res.status(status);
