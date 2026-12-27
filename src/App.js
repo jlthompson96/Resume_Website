@@ -10,6 +10,7 @@ import Contact from './components/Contact';
 import Education from './components/Education';
 import Reveal from './components/Reveal';
 import { AppPreferencesProvider, useAppPreferences } from './context/AppPreferencesContext';
+import { SkillFilterProvider } from './context/SkillFilterContext';
 import { cyberpunkTheme, recruiterTheme } from './theme';
 
 const sectionSx = { scrollMarginTop: '88px' };
@@ -86,7 +87,9 @@ function AppShell() {
 function App() {
     return (
         <AppPreferencesProvider>
-            <AppShell />
+            <SkillFilterProvider>
+                <AppShell />
+            </SkillFilterProvider>
         </AppPreferencesProvider>
     );
 }

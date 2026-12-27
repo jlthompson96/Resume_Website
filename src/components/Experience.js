@@ -1,97 +1,203 @@
-import { Box, Typography, Divider } from '@mui/material';
+import { useMemo, useState } from 'react';
+import {
+    Box,
+    Button,
+    Chip,
+    Collapse,
+    Typography,
+} from '@mui/material';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import WorkIcon from '@mui/icons-material/Work';
-import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import { experiences } from '../data';
+import { flattenExperienceRoles, tagsMatchSelectedSkills } from '../utils/skillMatch';
+import { useSkillFilter } from '../context/SkillFilterContext';
+import { useAppPreferences } from '../context/AppPreferencesContext';
+import FilterBanner from './FilterBanner';
 
 function Experience() {
+    const roles = useMemo(() => flattenExperienceRoles(experiences), []);
+    const mostRecentId = roles[0]?.id;
+    const [expandedIds, setExpandedIds] = useState(() => new Set(mostRecentId ? [mostRecentId] : []));
+    const { selectedSkills, isFiltering } = useSkillFilter();
+    const { recruiterMode, motionEnabled } = useAppPreferences();
+
+    const allExpanded = roles.every((role) => expandedIds.has(role.id));
+
+    const toggleRole = (roleId) => {
+        setExpandedIds((current) => {
+            const next = new Set(current);
+            if (next.has(roleId)) {
+                next.delete(roleId);
+            } else {
+                next.add(roleId);
+            }
+            return next;
+        });
+    };
+
+    const expandAll = () => setExpandedIds(new Set(roles.map((role) => role.id)));
+    const collapseAll = () => setExpandedIds(new Set());
+
     return (
         <Box sx={{ py: 6 }}>
             <Typography
                 variant="h4"
                 gutterBottom
-                sx={{ textShadow: 'var(--heading-glow)', mb: 4, color: 'var(--color-text)' }}
+                sx={{ textShadow: 'var(--heading-glow)', mb: 2, color: 'var(--color-text)' }}
             >
                 Experience Matrix
             </Typography>
-            {experiences.map((company, companyIndex) => (
+            <FilterBanner contextLabel="experience and projects" />
+            <Box
+                className="no-print"
+                sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 3 }}
+            >
+                <Button size="small" onClick={expandAll} disabled={allExpanded}>
+                    Expand all
+                </Button>
+                <Button size="small" onClick={collapseAll} disabled={expandedIds.size === 0}>
+                    Collapse all
+                </Button>
+            </Box>
+            <Box
+                className={`experience-timeline ${isFiltering ? 'is-filtering' : ''}`}
+                sx={{ position: 'relative', pl: { xs: 3, sm: 4 } }}
+            >
                 <Box
-                    key={companyIndex}
+                    className="experience-timeline-line"
+                    aria-hidden="true"
                     sx={{
-                        mb: 4,
-                        p: 3,
-                        background: 'var(--color-paper-translucent)',
-                        borderLeft: '4px solid var(--color-primary)',
-                        border: '1px solid var(--color-border-muted)',
-                        transition: 'all 0.3s',
-                        '&:hover': {
-                            background: 'var(--color-paper)',
-                            borderLeftColor: 'var(--color-secondary)',
-                        },
-                        '& ul': {
-                            paddingLeft: '20px',
-                            color: 'var(--color-text-secondary)',
-                        },
-                        '& li': {
-                            marginBottom: '8px',
-                        },
+                        position: 'absolute',
+                        top: 8,
+                        bottom: 8,
+                        left: { xs: 10, sm: 14 },
+                        width: recruiterMode ? 2 : 3,
+                        background: recruiterMode
+                            ? 'var(--color-border)'
+                            : 'linear-gradient(180deg, var(--color-primary), var(--color-secondary))',
+                        boxShadow: recruiterMode ? 'none' : '0 0 12px rgba(0, 229, 255, 0.7), 0 0 18px rgba(255, 0, 228, 0.35)',
                     }}
-                >
-                    <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                        <WorkIcon sx={{ color: 'var(--color-primary)', mr: 1 }} />
-                        <Box sx={{ flex: 1 }}>
-                            <Typography variant="h5" sx={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>
-                                {company.company}
-                            </Typography>
-                            <Typography sx={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)' }}>
-                                {company.location} • {company.totalPeriod}
-                            </Typography>
-                        </Box>
-                    </Box>
+                />
+                {roles.map((role, index) => {
+                    const matches = tagsMatchSelectedSkills(role.tags, selectedSkills);
+                    const expanded = expandedIds.has(role.id) || (isFiltering && matches);
+                    const highlightsId = `${role.id}-highlights`;
 
-                    {company.positions.map((position, positionIndex) => (
-                        <Box key={positionIndex}>
-                            {positionIndex > 0 && (
-                                <Divider
-                                    sx={{
-                                        my: 2,
-                                        borderColor: 'var(--color-border-muted)',
-                                    }}
-                                />
-                            )}
-                            <Box sx={{ pl: 4 }}>
-                                <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
-                                    {company.positions.length > 1 && (
-                                        <TrendingUpIcon
+                    return (
+                        <Box
+                            key={role.id}
+                            className={`experience-role ${matches ? 'filter-match' : 'filter-miss'}`}
+                            data-match={matches ? 'true' : 'false'}
+                            sx={{
+                                position: 'relative',
+                                mb: index === roles.length - 1 ? 0 : 3,
+                                display: isFiltering && !matches ? 'none' : 'block',
+                            }}
+                        >
+                            <Box
+                                className="experience-timeline-node"
+                                aria-hidden="true"
+                                sx={{
+                                    position: 'absolute',
+                                    left: { xs: -22, sm: -26 },
+                                    top: 22,
+                                    width: 14,
+                                    height: 14,
+                                    borderRadius: '50%',
+                                    background: recruiterMode ? 'var(--color-primary)' : 'var(--color-bg)',
+                                    border: `2px solid ${index === 0 ? 'var(--color-secondary)' : 'var(--color-primary)'}`,
+                                    boxShadow: recruiterMode
+                                        ? 'none'
+                                        : `0 0 10px ${index === 0 ? 'rgba(255, 0, 228, 0.8)' : 'rgba(0, 229, 255, 0.8)'}`,
+                                }}
+                            />
+                            <Box
+                                sx={{
+                                    p: { xs: 2, sm: 3 },
+                                    background: 'var(--color-paper-translucent)',
+                                    border: matches && isFiltering
+                                        ? '1px solid var(--color-secondary)'
+                                        : '1px solid var(--color-border-muted)',
+                                    boxShadow: matches && isFiltering ? 'var(--card-hover-glow)' : 'none',
+                                    transition: motionEnabled ? 'all 0.3s' : 'none',
+                                    '&:hover': {
+                                        background: 'var(--color-paper)',
+                                        borderColor: 'var(--color-secondary)',
+                                    },
+                                    '& ul': {
+                                        paddingLeft: '20px',
+                                        color: 'var(--color-text-secondary)',
+                                    },
+                                    '& li': {
+                                        marginBottom: '8px',
+                                    },
+                                }}
+                            >
+                                <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 1 }}>
+                                    <WorkIcon sx={{ color: 'var(--color-primary)', mt: 0.4 }} />
+                                    <Box sx={{ flex: 1, minWidth: 0 }}>
+                                        <Typography variant="h6" sx={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>
+                                            {role.title}
+                                        </Typography>
+                                        <Typography sx={{ color: 'var(--color-secondary)' }}>
+                                            {role.company}
+                                        </Typography>
+                                        <Typography sx={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)' }}>
+                                            {role.location} • {role.period}
+                                        </Typography>
+                                    </Box>
+                                    <Button
+                                        className="no-print experience-toggle"
+                                        size="small"
+                                        onClick={() => toggleRole(role.id)}
+                                        aria-expanded={expanded}
+                                        aria-controls={highlightsId}
+                                        endIcon={
+                                            <ExpandMoreIcon
+                                                sx={{
+                                                    transform: expanded ? 'rotate(180deg)' : 'none',
+                                                    transition: motionEnabled ? 'transform 0.2s' : 'none',
+                                                }}
+                                            />
+                                        }
+                                    >
+                                        {expanded ? 'Hide highlights' : 'Show highlights'}
+                                    </Button>
+                                </Box>
+                                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mb: 1.5 }}>
+                                    {role.tags.map((tag) => (
+                                        <Chip
+                                            key={tag}
+                                            label={tag}
+                                            size="small"
                                             sx={{
-                                                color: 'var(--color-secondary)',
-                                                mr: 1,
-                                                fontSize: '1.2rem'
+                                                background: 'var(--color-paper)',
+                                                color: 'var(--color-text)',
+                                                border: '1px solid var(--color-border-muted)',
                                             }}
                                         />
-                                    )}
-                                    <Typography
-                                        variant="h6"
-                                        sx={{
-                                            color: company.positions.length > 1 ? 'var(--color-secondary)' : 'var(--color-primary)',
-                                            fontWeight: 'bold'
-                                        }}
-                                    >
-                                        {position.title}
-                                    </Typography>
+                                    ))}
                                 </Box>
-                                <Typography
-                                    sx={{ pl: company.positions.length > 1 ? 4 : 0, mb: 1, color: 'var(--color-secondary)' }}
+                                <Collapse
+                                    in={expanded}
+                                    timeout={motionEnabled ? 220 : 0}
+                                    className="experience-highlights"
+                                    id={highlightsId}
                                 >
-                                    {position.period}
-                                </Typography>
-                                <Box sx={{ pl: company.positions.length > 1 ? 4 : 0, color: 'var(--color-text)' }}>
-                                    {position.description}
-                                </Box>
+                                    <Box sx={{ color: 'var(--color-text)' }}>
+                                        {role.description}
+                                    </Box>
+                                </Collapse>
                             </Box>
                         </Box>
-                    ))}
-                </Box>
-            ))}
+                    );
+                })}
+                {isFiltering && roles.every((role) => !tagsMatchSelectedSkills(role.tags, selectedSkills)) && (
+                    <Typography className="no-print" sx={{ color: 'var(--color-text-secondary)' }}>
+                        No roles match the selected skills.
+                    </Typography>
+                )}
+            </Box>
         </Box>
     );
 }

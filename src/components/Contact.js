@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Box, Typography, TextField, Button } from '@mui/material';
 import emailjs from '@emailjs/browser';
 import { useAppPreferences } from '../context/AppPreferencesContext';
+import ContactLinks from './ContactLinks';
 
 function Contact() {
     const [sending, setSending] = useState(false);
@@ -103,6 +104,12 @@ function Contact() {
                         {status}
                     </Typography>
                 )}
+            </Box>
+            <Box sx={{ maxWidth: 500, mx: 'auto', mt: 3 }}>
+                <Typography sx={{ mb: 1.5, color: 'var(--color-text-secondary)', textAlign: 'center' }}>
+                    Or copy a direct link
+                </Typography>
+                <ContactLinks compact />
             </Box>
         </Box>
     );

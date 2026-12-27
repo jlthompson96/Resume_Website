@@ -1,6 +1,5 @@
-import { Box, IconButton, Typography } from '@mui/material';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import GitHubIcon from '@mui/icons-material/GitHub';
+import { Box, Typography } from '@mui/material';
+import ContactLinks from './ContactLinks';
 
 function SocialLinks() {
     return (
@@ -12,32 +11,10 @@ function SocialLinks() {
             >
                 Neural Network
             </Typography>
-            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 2 }}>
-                <IconButton
-                    href="https://www.linkedin.com/in/joseph-l-thompson/"
-                    target="_blank"
-                    aria-label="LinkedIn"
-                    sx={{
-                        color: 'var(--color-primary)',
-                        '&:hover': { color: 'var(--color-secondary)', transform: 'scale(1.2)' },
-                        transition: 'all 0.3s',
-                    }}
-                >
-                    <LinkedInIcon fontSize="large" />
-                </IconButton>
-                <IconButton
-                    href="https://github.com/jlthompson96"
-                    target="_blank"
-                    aria-label="GitHub"
-                    sx={{
-                        color: 'var(--color-primary)',
-                        '&:hover': { color: 'var(--color-secondary)', transform: 'scale(1.2)' },
-                        transition: 'all 0.3s',
-                    }}
-                >
-                    <GitHubIcon fontSize="large" />
-                </IconButton>
-            </Box>
+            <Typography sx={{ mb: 3, color: 'var(--color-text-secondary)' }}>
+                LinkedIn, GitHub, and email from the resume. Copy any link in one click.
+            </Typography>
+            <ContactLinks />
         </Box>
     );
 }

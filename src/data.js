@@ -5,8 +5,10 @@ export const experiences = [
         totalPeriod: 'January 2022 - Present',
         positions: [
             {
+                id: 'senior-software-engineer',
                 title: 'Senior Software Engineer - SAVP',
                 period: 'February 2026 - Present',
+                tags: ['Java', 'Spring Boot', 'Cloud', 'Generative AI', 'GitHub Copilot', 'AI agents'],
                 description: (
                     <ul>
                         <li>Mentored interns and junior developers through hands-on code reviews, pair programming sessions, and tailored skill-building workshops on Java, Spring Boot, and cloud technologies; conducted technical interviews to assess candidates, and fostered a collaborative environment that accelerated team onboarding, reduced knowledge gaps, and contributed to delivering high-performing, resilient enterprise applications.</li>
@@ -23,8 +25,29 @@ export const experiences = [
                 ),
             },
             {
+                id: 'software-engineer',
                 title: 'Software Engineer - AVP',
                 period: 'February 2023 - January 2026',
+                tags: [
+                    'Java',
+                    'Java 8',
+                    'Java 17',
+                    'React',
+                    'React.js',
+                    'Spring Boot',
+                    'Spring 6',
+                    'JSP',
+                    'Kubernetes',
+                    'OpenShift',
+                    'Pivotal Cloud Foundry',
+                    'Helm',
+                    'Jenkins',
+                    'SonarQube',
+                    'Threadfix',
+                    'ElasticAPM',
+                    'Splunk Observability Cloud',
+                    'GitHub Copilot',
+                ],
                 description: (
                     <ul>
                         <li>Spearheaded multiple high-impact cloud migrations, seamlessly transitioning from on-premises VMs to Pivotal Cloud Foundry (PCF) and later pivoting to a robust Kubernetes-based architecture on OpenShift Container Platform (OCP). Directed the seamless relocation of Java and React components while expertly configuring Helm charts to streamline environment-specific deployments and enhance operational efficiency.</li>
@@ -38,8 +61,10 @@ export const experiences = [
                 ),
             },
             {
+                id: 'technology-analyst',
                 title: 'Technology Analyst - Analyst',
                 period: 'January 2022 - January 2023',
+                tags: ['Spring Boot', 'Splunk'],
                 description: (
                     <ul>
                         <li>Applied Agile and Scrum methodologies, participating in daily stand-ups, sprint planning, and retrospectives to support on-time software delivery.</li>
@@ -61,8 +86,10 @@ export const experiences = [
         totalPeriod: '2012 - 2022',
         positions: [
             {
+                id: 'it-systems-administrator',
                 title: 'IT Systems Administrator',
                 period: '2012 - 2022',
+                tags: ['WordPress'],
                 description: (
                     <ul>
                         <li>Drove company growth from startup to multi-state operation by redesigning and developing client-facing websites, migrating to WordPress for enhanced flexibility, and attracting new clients through improved online presence.</li>
@@ -82,6 +109,7 @@ export const projects = [
         name: 'ATLAS',
         description: "A single-user, privacy-first voice assistant with a cinematic HUD. A Raspberry Pi 5 holds all secrets while a Windows desktop runs a local LLM over WireGuard, with no cloud speech, hosted LLM, or telemetry.",
         technologies: ['Python 3.13', 'Svelte', 'TypeScript', 'Vite', 'Raspberry Pi 5', 'WireGuard', 'LM Studio', 'SQLite'],
+        skillTags: ['Python 3.13', 'Svelte', 'TypeScript', 'Vite', 'Raspberry Pi 5', 'WireGuard', 'LM Studio', 'SQLite', 'Generative AI', 'LLM'],
         github: 'https://github.com/jlthompson96/ATLAS',
     },
     {
@@ -89,6 +117,7 @@ export const projects = [
         name: 'HolocronAI',
         description: "A Star Wars–themed chat client for locally hosted LLMs that runs entirely in the browser with no backend.",
         technologies: ['React 19', 'TypeScript', 'Vite', 'CSS', 'LM Studio', 'Ollama'],
+        skillTags: ['React 19', 'TypeScript', 'Vite', 'CSS', 'LM Studio', 'Ollama', 'Generative AI', 'LLM'],
         github: 'https://github.com/jlthompson96/HolocronAI',
     },
     {
@@ -96,6 +125,7 @@ export const projects = [
         name: 'Space Exploration',
         description: "A web app to show various data provided by NASA's various publicly available APIs.",
         technologies: ['React', 'Node.js', 'Axios', 'NASA API', 'Material UI'],
+        skillTags: ['React', 'Node.js', 'Axios', 'NASA API', 'Material UI'],
         github: 'https://github.com/jlthompson96/Space_Exploration',
     },
     {
@@ -103,6 +133,7 @@ export const projects = [
         name: '9erPark',
         description: "An iOS app that allows users to view live parking deck availability on the UNC Charlotte Campus.",
         technologies: ['Swift', 'SwiftUI'],
+        skillTags: ['Swift', 'SwiftUI'],
         github: 'https://github.com/jlthompson96/9erPark',
     },
     {
@@ -110,10 +141,17 @@ export const projects = [
         name: 'BullRun',
         description: "A full stack application to manage financial portfolios and provide financial literacy to users.",
         technologies: ['React', 'Node.js', 'Axios', 'Material UI', 'MongoDB', 'Polygon.io API', 'Spring Boot'],
+        skillTags: ['React', 'Node.js', 'Axios', 'Material UI', 'MongoDB', 'Polygon.io API', 'Spring Boot'],
         github: 'https://github.com/jlthompson96/BullRun_Frontend',
     },
     // Add more projects
 ];
+
+export const contactLinks = {
+    email: 'joeythompson1014@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/joseph-l-thompson/',
+    github: 'https://github.com/jlthompson96',
+};
 
 export const education = [
     {
