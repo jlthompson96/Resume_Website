@@ -149,6 +149,15 @@ html[data-reduced-motion='true'] .flicker-name,
   animation: none !important;
 }
 
+.project-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.project-visual svg text {
+  font-family: inherit;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -217,6 +226,8 @@ html[data-reduced-motion='true'] .flicker-name,
   .filter-banner,
   .experience-toggle,
   .resume-preview-dialog,
+  .project-deep-dive-dialog,
+  .github-meta,
   .MuiDialog-root {
     display: none !important;
   }

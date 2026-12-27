@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom/vitest';
+import { resetGithubStatsCache } from './utils/githubStats';
 
 class MockIntersectionObserver {
     constructor(callback) {
@@ -32,6 +33,8 @@ beforeEach(() => {
     localStorage.clear();
     document.documentElement.dataset.theme = 'cyberpunk';
     document.documentElement.dataset.reducedMotion = 'false';
+    resetGithubStatsCache();
+    globalThis.fetch = vi.fn(() => Promise.reject(new Error('network unavailable')));
     Object.defineProperty(navigator, 'clipboard', {
         configurable: true,
         value: {

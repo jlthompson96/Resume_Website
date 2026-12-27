@@ -32,7 +32,7 @@ My resume, reimagined as a cyberpunk terminal. Neon cyan and magenta on a deep-s
 - **Certification Vault.** Certifications with a link to each credential. Currently Microsoft Certified: Azure Fundamentals (AZ-900).
 - **Experience Matrix.** A vertical career timeline with per-role tech tags and expandable highlights: Wells Fargo (Senior Software Engineer, Software Engineer, Technology Analyst) and Greenway Chemical Systems & Services (IT Systems Administrator).
 - **Knowledge Core.** B.A. in Computer Science from UNC Charlotte, including the 9erPark capstone.
-- **Project Grid.** Glowing cards for ATLAS, HolocronAI, Space Exploration, 9erPark and BullRun, each with its tech stack and a GitHub link.
+- **Project Grid.** Glowing cards for ATLAS, HolocronAI, Space Exploration, 9erPark and BullRun, each with its tech stack, a GitHub link, and a deep-dive dialog. When `/api/github-stats` is available, cards also show the repo's primary language, last push, and star count.
 - **Transmission Hub.** A contact form that emails me directly through EmailJS, plus one-click copy buttons for email, LinkedIn, and GitHub. No backend needed.
 - **Neural Network.** LinkedIn, GitHub, and email, each with a copy button.
 
@@ -80,7 +80,7 @@ flowchart TD
     App --> C["Certification Vault"]
     App --> E["Experience Matrix<br/>timeline · tags · highlights"]
     App --> K["Knowledge Core"]
-    App --> P["Project Grid"]
+    App --> P["Project Grid<br/>deep dive · GitHub stats"]
     App --> X["Transmission Hub<br/>copy links"]
     App --> N["Neural Network<br/>copy links"]
     T -.-> App
@@ -88,6 +88,7 @@ flowchart TD
     S -- "selected skills" --> E & P
     H -- "PDF / DOCX" --> PUB["public/Joseph_Thompson_Resume.*"]
     X -- "emailjs.send()" --> EJ["📨 EmailJS → my inbox"]
+    P -- "GET /api/github-stats" --> GH["GitHub REST API<br/>allowlisted portfolio repos"]
 ```
 
 ### The look
@@ -129,6 +130,8 @@ To change the content, edit `src/data.js`. To swap the downloadable resume, repl
 
 ```
 index.html                 # Vite entry HTML
+api/
+└── github-stats.js        # Cached GitHub metadata for allowlisted portfolio repos
 public/
 └── Joseph_Thompson_Resume.pdf / .docx   # Download Resume targets
 src/
@@ -142,7 +145,9 @@ src/
     ├── Certifications.js
     ├── Experience.js    # Career timeline, tech tags, expandable highlights
     ├── Education.js
-    ├── Projects.js
+    ├── Projects.js      # Project cards, deep-dive dialog, GitHub metadata
+    ├── ProjectDeepDive.js
+    ├── ProjectVisual.js # Theme-aware SVG architecture headers
     ├── Contact.js       # Transmission Hub (EmailJS) and copy links
     ├── SocialLinks.js   # Neural Network and copy links
     ├── FilterBanner.js  # Active skill-filter summary

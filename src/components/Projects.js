@@ -1,12 +1,47 @@
+import { useMemo, useState } from 'react';
 import { Box, Typography, CardActions, Button } from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import { projects } from '../data';
 import { tagsMatchSelectedSkills } from '../utils/skillMatch';
+import { getRepoStats } from '../utils/githubStats';
 import { useSkillFilter } from '../context/SkillFilterContext';
+import { useGithubStats } from '../hooks/useGithubStats';
 import FilterBanner from './FilterBanner';
+import GithubMeta from './GithubMeta';
+import ProjectDeepDive from './ProjectDeepDive';
 
 function Projects() {
     const { selectedSkills, isFiltering } = useSkillFilter();
+    const statsByRepo = useGithubStats();
+    const [activeProjectId, setActiveProjectId] = useState(null);
+
+    const visibleProjects = useMemo(
+        () =>
+            projects.filter((project) =>
+                tagsMatchSelectedSkills(project.skillTags || project.technologies, selectedSkills)
+            ),
+        [selectedSkills]
+    );
+
+    const activeIndex = visibleProjects.findIndex((project) => project.id === activeProjectId);
+    const activeProject = activeIndex >= 0 ? visibleProjects[activeIndex] : null;
+
+    const openProject = (projectId) => {
+        setActiveProjectId(projectId);
+    };
+
+    const closeProject = () => {
+        setActiveProjectId(null);
+    };
+
+    const showSibling = (direction) => {
+        if (!visibleProjects.length || activeIndex < 0) {
+            return;
+        }
+        const nextIndex = (activeIndex + direction + visibleProjects.length) % visibleProjects.length;
+        setActiveProjectId(visibleProjects[nextIndex].id);
+    };
 
     return (
         <Box sx={{ py: 6 }}>
@@ -24,15 +59,19 @@ function Projects() {
                         project.skillTags || project.technologies,
                         selectedSkills
                     );
+                    const stats = getRepoStats(statsByRepo, project.repo);
 
                     return (
                         <Box
                             key={project.id}
                             className={`project-card ${matches ? 'filter-match' : 'filter-miss'}`}
                             data-match={matches ? 'true' : 'false'}
+                            onClick={() => openProject(project.id)}
                             sx={{
                                 p: 3,
-                                display: isFiltering && !matches ? 'none' : 'block',
+                                display: isFiltering && !matches ? 'none' : 'flex',
+                                flexDirection: 'column',
+                                cursor: 'pointer',
                                 background: 'var(--color-paper-translucent)',
                                 border: matches && isFiltering
                                     ? '1px solid var(--color-secondary)'
@@ -50,12 +89,26 @@ function Projects() {
                             <Typography sx={{ mt: 1, color: 'var(--color-text-secondary)' }}>
                                 Tech: {project.technologies.join(', ')}
                             </Typography>
-                            <CardActions sx={{ mt: 2 }}>
+                            <GithubMeta stats={stats} compact />
+                            <CardActions sx={{ mt: 'auto', pt: 2, px: 0 }}>
+                                <Button
+                                    startIcon={<VisibilityIcon />}
+                                    size="small"
+                                    className="no-print"
+                                    onClick={(event) => {
+                                        event.stopPropagation();
+                                        openProject(project.id);
+                                    }}
+                                >
+                                    View Details
+                                </Button>
                                 <Button
                                     startIcon={<GitHubIcon />}
                                     href={project.github}
                                     target="_blank"
+                                    rel="noopener noreferrer"
                                     size="small"
+                                    onClick={(event) => event.stopPropagation()}
                                 >
                                     GitHub
                                 </Button>
@@ -64,11 +117,20 @@ function Projects() {
                     );
                 })}
             </Box>
-            {isFiltering && projects.every((project) => !tagsMatchSelectedSkills(project.skillTags || project.technologies, selectedSkills)) && (
+            {isFiltering && visibleProjects.length === 0 && (
                 <Typography className="no-print" sx={{ mt: 2, color: 'var(--color-text-secondary)' }}>
                     No projects match the selected skills.
                 </Typography>
             )}
+            <ProjectDeepDive
+                open={Boolean(activeProject)}
+                project={activeProject}
+                stats={activeProject ? getRepoStats(statsByRepo, activeProject.repo) : null}
+                onClose={closeProject}
+                onPrevious={() => showSibling(-1)}
+                onNext={() => showSibling(1)}
+                hasSiblings={visibleProjects.length > 1}
+            />
         </Box>
     );
 }
