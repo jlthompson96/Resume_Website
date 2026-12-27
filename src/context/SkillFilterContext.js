@@ -18,6 +18,14 @@ export function SkillFilterProvider({ children }) {
         );
     }, []);
 
+    const setSkillFilter = useCallback((skillName) => {
+        if (!skillName) {
+            setSelectedSkills([]);
+            return;
+        }
+        setSelectedSkills([skillName]);
+    }, []);
+
     const clearFilters = useCallback(() => {
         setSelectedSkills([]);
     }, []);
@@ -44,12 +52,13 @@ export function SkillFilterProvider({ children }) {
             selectedSkills,
             isFiltering: selectedSkills.length > 0,
             toggleSkill,
+            setSkillFilter,
             clearFilters,
             matchingRoles,
             matchingProjects,
             matchCount: matchingRoles.length + matchingProjects.length,
         }),
-        [selectedSkills, toggleSkill, clearFilters, matchingRoles, matchingProjects]
+        [selectedSkills, toggleSkill, setSkillFilter, clearFilters, matchingRoles, matchingProjects]
     );
 
     return (

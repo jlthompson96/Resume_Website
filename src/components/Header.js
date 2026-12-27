@@ -22,6 +22,7 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import CloseIcon from '@mui/icons-material/Close';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { useAppPreferences } from '../context/AppPreferencesContext';
+import { usePortfolioUi } from '../context/PortfolioUiContext';
 import { playClickTone, playHoverTone } from '../utils/uiSounds';
 
 const PDF_FILE = 'Joseph_Thompson_Resume.pdf';
@@ -41,7 +42,7 @@ function downloadResume(format) {
 
 function Header() {
     const [anchorEl, setAnchorEl] = useState(null);
-    const [previewOpen, setPreviewOpen] = useState(false);
+    const { resumePreviewOpen, openResumePreview, closeResumePreview } = usePortfolioUi();
     const open = Boolean(anchorEl);
     const { motionEnabled, soundEnabled } = useAppPreferences();
     const theme = useTheme();
@@ -76,11 +77,11 @@ function Header() {
     const handleOpenPreview = () => {
         playIfEnabled('click');
         handleClose();
-        setPreviewOpen(true);
+        openResumePreview();
     };
 
     const handleClosePreview = () => {
-        setPreviewOpen(false);
+        closeResumePreview();
     };
 
     return (
@@ -163,7 +164,7 @@ function Header() {
                 </MenuItem>
             </Menu>
             <Dialog
-                open={previewOpen}
+                open={resumePreviewOpen}
                 onClose={handleClosePreview}
                 fullWidth
                 maxWidth="lg"

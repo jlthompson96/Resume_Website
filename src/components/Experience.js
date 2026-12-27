@@ -203,7 +203,11 @@ function Experience() {
                                     id={highlightsId}
                                 >
                                     <Box sx={{ color: 'var(--color-text)' }}>
-                                        {role.description}
+                                        <ul>
+                                            {(role.highlights || []).map((item) => (
+                                                <li key={item}>{item}</li>
+                                            ))}
+                                        </ul>
                                     </Box>
                                 </Collapse>
                             </Box>

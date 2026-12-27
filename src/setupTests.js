@@ -14,6 +14,7 @@ class MockIntersectionObserver {
 }
 
 window.IntersectionObserver = MockIntersectionObserver;
+window.HTMLElement.prototype.scrollIntoView = () => {};
 
 Object.defineProperty(window, 'matchMedia', {
     writable: true,

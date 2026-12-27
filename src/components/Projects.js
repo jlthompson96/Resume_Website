@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Box, Typography, CardActions, Button } from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import VisibilityIcon from '@mui/icons-material/Visibility';
@@ -6,6 +6,7 @@ import { projects } from '../data';
 import { tagsMatchSelectedSkills } from '../utils/skillMatch';
 import { getRepoStats } from '../utils/githubStats';
 import { useSkillFilter } from '../context/SkillFilterContext';
+import { usePortfolioUi } from '../context/PortfolioUiContext';
 import { useGithubStats } from '../hooks/useGithubStats';
 import FilterBanner from './FilterBanner';
 import GithubMeta from './GithubMeta';
@@ -14,7 +15,7 @@ import ProjectDeepDive from './ProjectDeepDive';
 function Projects() {
     const { selectedSkills, isFiltering } = useSkillFilter();
     const statsByRepo = useGithubStats();
-    const [activeProjectId, setActiveProjectId] = useState(null);
+    const { activeProjectId, openProject, closeProject, setActiveProjectId } = usePortfolioUi();
 
     const visibleProjects = useMemo(
         () =>
@@ -24,23 +25,17 @@ function Projects() {
         [selectedSkills]
     );
 
-    const activeIndex = visibleProjects.findIndex((project) => project.id === activeProjectId);
-    const activeProject = activeIndex >= 0 ? visibleProjects[activeIndex] : null;
-
-    const openProject = (projectId) => {
-        setActiveProjectId(projectId);
-    };
-
-    const closeProject = () => {
-        setActiveProjectId(null);
-    };
+    const siblingProjects = visibleProjects.length ? visibleProjects : projects;
+    const activeIndex = siblingProjects.findIndex((project) => project.id === activeProjectId);
+    const activeProject = projects.find((project) => project.id === activeProjectId) || null;
 
     const showSibling = (direction) => {
-        if (!visibleProjects.length || activeIndex < 0) {
+        if (!siblingProjects.length) {
             return;
         }
-        const nextIndex = (activeIndex + direction + visibleProjects.length) % visibleProjects.length;
-        setActiveProjectId(visibleProjects[nextIndex].id);
+        const currentIndex = activeIndex >= 0 ? activeIndex : 0;
+        const nextIndex = (currentIndex + direction + siblingProjects.length) % siblingProjects.length;
+        setActiveProjectId(siblingProjects[nextIndex].id);
     };
 
     return (

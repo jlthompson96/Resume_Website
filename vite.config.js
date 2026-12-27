@@ -1,65 +1,110 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-function githubStatsDevPlugin() {
-  const serveGithubStats = async (req, res, next) => {
+function readRequestBody(req) {
+  return new Promise((resolve) => {
+    const chunks = [];
+    req.on('data', (chunk) => chunks.push(chunk));
+    req.on('end', () => {
+      const raw = Buffer.concat(chunks).toString('utf8');
+      if (!raw) {
+        resolve({});
+        return;
+      }
+      try {
+        resolve(JSON.parse(raw));
+      } catch {
+        resolve({});
+      }
+    });
+    req.on('error', () => resolve({}));
+  });
+}
+
+function createVercelRes(res) {
+  return {
+    statusCode: 200,
+    headers: {},
+    setHeader(key, value) {
+      this.headers[key] = value;
+      res.setHeader(key, value);
+    },
+    status(code) {
+      this.statusCode = code;
+      res.statusCode = code;
+      return this;
+    },
+    json(body) {
+      res.statusCode = this.statusCode;
+      if (!res.getHeader('Content-Type')) {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      }
+      res.end(JSON.stringify(body));
+    },
+    end(body) {
+      res.statusCode = this.statusCode;
+      res.end(body);
+    },
+  };
+}
+
+function apiDevPlugin() {
+  const serveApi = async (req, res, next) => {
     const url = req.url || '';
-    if (!url.startsWith('/api/github-stats')) {
+    const isGithubStats = url.startsWith('/api/github-stats');
+    const isAskJoey = url.startsWith('/api/ask-joey');
+    if (!isGithubStats && !isAskJoey) {
       next();
       return;
     }
 
     try {
-      const { default: handler } = await import('./api/github-stats.js');
       const parsed = new URL(url, 'http://localhost');
       const query = Object.fromEntries(parsed.searchParams.entries());
-      const vercelRes = {
-        statusCode: 200,
-        headers: {},
-        setHeader(key, value) {
-          this.headers[key] = value;
-          res.setHeader(key, value);
-        },
-        status(code) {
-          this.statusCode = code;
-          res.statusCode = code;
-          return this;
-        },
-        json(body) {
-          res.statusCode = this.statusCode;
-          if (!res.getHeader('Content-Type')) {
-            res.setHeader('Content-Type', 'application/json; charset=utf-8');
-          }
-          res.end(JSON.stringify(body));
-        },
-        end(body) {
-          res.statusCode = this.statusCode;
-          res.end(body);
-        },
-      };
+      const vercelRes = createVercelRes(res);
 
+      if (isGithubStats) {
+        const { default: handler } = await import('./api/github-stats.js');
+        await handler(
+          {
+            method: req.method,
+            query,
+            headers: req.headers,
+          },
+          vercelRes
+        );
+        return;
+      }
+
+      const { default: handler } = await import('./api/ask-joey.js');
+      const body = req.method === 'POST' ? await readRequestBody(req) : {};
       await handler(
         {
           method: req.method,
           query,
           headers: req.headers,
+          body,
         },
         vercelRes
       );
     } catch {
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      if (isAskJoey) {
+        res.end(JSON.stringify({ source: 'local', fallback: true }));
+        return;
+      }
       res.end(JSON.stringify({ repos: {}, errors: { api: 'unavailable' } }));
     }
   };
 
   return {
-    name: 'github-stats-dev-api',
+    name: 'portfolio-dev-api',
     configureServer(server) {
-      server.middlewares.use(serveGithubStats);
+      server.middlewares.use(serveApi);
     },
     configurePreviewServer(server) {
-      server.middlewares.use(serveGithubStats);
+      server.middlewares.use(serveApi);
     },
   };
 }
@@ -70,7 +115,7 @@ export default defineConfig({
     react({
       include: '**/*.{js,jsx,ts,tsx}',
     }),
-    githubStatsDevPlugin(),
+    apiDevPlugin(),
   ],
   esbuild: {
     loader: 'jsx',

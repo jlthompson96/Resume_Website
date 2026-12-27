@@ -13,8 +13,10 @@ import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import VolumeOffIcon from '@mui/icons-material/VolumeOff';
 import VolumeUpIcon from '@mui/icons-material/VolumeUp';
+import TerminalIcon from '@mui/icons-material/Terminal';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useAppPreferences } from '../context/AppPreferencesContext';
+import { usePortfolioUi } from '../context/PortfolioUiContext';
 import { playClickTone, playHoverTone } from '../utils/uiSounds';
 
 const navItems = [
@@ -39,6 +41,7 @@ function Navigation() {
         toggleSound,
         reducedMotion,
     } = useAppPreferences();
+    const { openTerminal } = usePortfolioUi();
 
     const handleOpenDrawer = () => setDrawerOpen(true);
     const handleCloseDrawer = () => setDrawerOpen(false);
@@ -77,6 +80,12 @@ function Navigation() {
         if (nextEnabled) {
             playClickTone();
         }
+    };
+
+    const handleOpenTerminal = () => {
+        playIfEnabled('click');
+        openTerminal();
+        handleCloseDrawer();
     };
 
     const navItemSx = (itemId, mobile = false) => {
@@ -140,6 +149,17 @@ function Navigation() {
                 >
                     {recruiterMode ? 'Cyberpunk' : 'Recruiter'}
                 </Button>
+            </Tooltip>
+            <Tooltip title="Open terminal (Ctrl+K)">
+                <IconButton
+                    className="no-print"
+                    onClick={handleOpenTerminal}
+                    onMouseEnter={() => playIfEnabled('hover')}
+                    aria-label="Open terminal"
+                    sx={{ color: 'var(--color-nav-active)' }}
+                >
+                    <TerminalIcon />
+                </IconButton>
             </Tooltip>
             <Tooltip title={soundEnabled ? 'Mute UI sounds' : 'Enable UI sounds'}>
                 <IconButton
