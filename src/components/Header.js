@@ -1,15 +1,30 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Box, Typography, Button, Menu, MenuItem, Divider } from '@mui/material';
 import GetAppIcon from '@mui/icons-material/GetApp';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import DescriptionIcon from '@mui/icons-material/Description';
+import { useAppPreferences } from '../context/AppPreferencesContext';
+import { playClickTone, playHoverTone } from '../utils/uiSounds';
 
 function Header() {
     const [anchorEl, setAnchorEl] = useState(null);
     const open = Boolean(anchorEl);
+    const { motionEnabled, soundEnabled } = useAppPreferences();
+
+    const playIfEnabled = (kind) => {
+        if (!soundEnabled) {
+            return;
+        }
+        if (kind === 'hover') {
+            playHoverTone();
+        } else {
+            playClickTone();
+        }
+    };
 
     const handleClick = (event) => {
+        playIfEnabled('click');
         setAnchorEl(event.currentTarget);
     };
 
@@ -18,11 +33,11 @@ function Header() {
     };
 
     const handleDownload = (format) => {
-        const fileName = format === 'pdf' 
-            ? 'Joseph_Thompson_Resume.pdf' 
+        playIfEnabled('click');
+        const fileName = format === 'pdf'
+            ? 'Joseph_Thompson_Resume.pdf'
             : 'Joseph_Thompson_Resume.docx';
-        
-        // Create a temporary link element to trigger download
+
         const link = document.createElement('a');
         link.href = fileName;
         link.download = fileName;
@@ -31,7 +46,7 @@ function Header() {
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        
+
         handleClose();
     };
 
@@ -40,26 +55,29 @@ function Header() {
             <Typography
                 variant="h2"
                 gutterBottom
+                className="flicker-name"
                 sx={{
-                    textShadow: '0 0 10px #00e5ff',
-                    animation: 'flicker 3s infinite',
+                    color: 'var(--color-text)',
+                    textShadow: 'var(--name-glow)',
+                    animation: motionEnabled ? 'flicker 3s infinite' : 'none',
                 }}
             >
                 Joey Thompson
             </Typography>
             <Typography
                 variant="h5"
-                color="textSecondary"
                 gutterBottom
-                sx={{ letterSpacing: '2px' }}
+                sx={{ letterSpacing: '2px', color: 'var(--color-text-secondary)' }}
             >
                 Senior Software Engineer | Tech Enthusiast | Fraud Technology
             </Typography>
             <Button
+                className="no-print"
                 variant="contained"
                 startIcon={<GetAppIcon />}
                 endIcon={<ArrowDropDownIcon />}
                 onClick={handleClick}
+                onMouseEnter={() => playIfEnabled('hover')}
                 sx={{ mt: 2, px: 4, py: 1.5, fontSize: '1.1rem' }}
             >
                 Download Resume

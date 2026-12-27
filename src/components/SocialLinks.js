@@ -1,4 +1,3 @@
-import React from 'react';
 import { Box, IconButton, Typography } from '@mui/material';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
@@ -9,7 +8,7 @@ function SocialLinks() {
             <Typography
                 variant="h4"
                 gutterBottom
-                sx={{ textShadow: '0 0 5px #ff00e4' }}
+                sx={{ textShadow: 'var(--heading-glow)', color: 'var(--color-text)' }}
             >
                 Neural Network
             </Typography>
@@ -17,9 +16,10 @@ function SocialLinks() {
                 <IconButton
                     href="https://www.linkedin.com/in/joseph-l-thompson/"
                     target="_blank"
+                    aria-label="LinkedIn"
                     sx={{
-                        color: '#00e5ff',
-                        '&:hover': { color: '#ff00e4', transform: 'scale(1.2)' },
+                        color: 'var(--color-primary)',
+                        '&:hover': { color: 'var(--color-secondary)', transform: 'scale(1.2)' },
                         transition: 'all 0.3s',
                     }}
                 >
@@ -28,9 +28,10 @@ function SocialLinks() {
                 <IconButton
                     href="https://github.com/jlthompson96"
                     target="_blank"
+                    aria-label="GitHub"
                     sx={{
-                        color: '#00e5ff',
-                        '&:hover': { color: '#ff00e4', transform: 'scale(1.2)' },
+                        color: 'var(--color-primary)',
+                        '&:hover': { color: 'var(--color-secondary)', transform: 'scale(1.2)' },
                         transition: 'all 0.3s',
                     }}
                 >

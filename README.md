@@ -6,7 +6,7 @@
   <a href="https://josephlthompson.com"><img src="https://img.shields.io/badge/live-josephlthompson.com-00e5ff?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0a0e17" alt="Live at josephlthompson.com"></a>
   <img src="https://img.shields.io/badge/React-19-00e5ff?style=for-the-badge&logo=react&logoColor=white&labelColor=0a0e17" alt="React 19">
   <img src="https://img.shields.io/badge/MUI-7-00e5ff?style=for-the-badge&logo=mui&logoColor=white&labelColor=0a0e17" alt="MUI 7">
-  <img src="https://img.shields.io/badge/Create_React_App-5-ff00e4?style=for-the-badge&logo=createreactapp&logoColor=white&labelColor=0a0e17" alt="Create React App 5">
+  <img src="https://img.shields.io/badge/Vite-7-ff00e4?style=for-the-badge&logo=vite&logoColor=white&labelColor=0a0e17" alt="Vite 7">
   <img src="https://img.shields.io/badge/EmailJS-contact-ff00e4?style=for-the-badge&labelColor=0a0e17" alt="EmailJS contact form">
   <img src="https://img.shields.io/badge/font-Orbitron-ff00e4?style=for-the-badge&labelColor=0a0e17" alt="Orbitron font">
 </p>
@@ -36,7 +36,9 @@ My resume, reimagined as a cyberpunk terminal. Neon cyan and magenta on a deep-s
 - **Transmission Hub.** A contact form that emails me directly through EmailJS. No backend needed.
 - **Neural Network.** LinkedIn and GitHub.
 
-A sticky navigation bar jumps to any section. On phones it collapses into a slide-out drawer.
+A sticky navigation bar jumps to any section and highlights the section currently in view. On phones it collapses into a slide-out drawer.
+
+**Recruiter Mode** switches the page to a high-contrast professional layout with no neon flicker or pulse. The choice is saved in the browser. **UI sounds** are off by default; turn them on from the navigation bar for subtle hover and click tones. Printing or saving as PDF uses a clean, ink-friendly layout that hides the nav bar, contact form, and decorative backgrounds.
 
 ## Screenshots
 
@@ -66,13 +68,13 @@ A sticky navigation bar jumps to any section. On phones it collapses into a slid
 
 ## How it's built
 
-One page. `App.js` sets up a dark MUI theme and stacks the sections, each with an anchor the navigation scrolls to. All the resume content (roles, projects, education, certifications) lives in `src/data.js`, so updating the resume means editing one file.
+One page, bundled with Vite. `App.js` sets up the MUI theme and stacks the sections, each with an anchor the navigation scrolls to. All the resume content (roles, projects, education, certifications) lives in `src/data.js`, so updating the resume means editing one file.
 
 ```mermaid
 flowchart TD
     D[("src/data.js<br/>experiences · projects<br/>education · certifications")]
-    T["MUI theme<br/>#00e5ff · #ff00e4 · #0a0e17<br/>Orbitron + Roboto Mono"]
-    App["App.js"] --> Nav["Navigation<br/>sticky bar · mobile drawer"]
+    T["MUI theme<br/>Cyberpunk or Recruiter Mode"]
+    App["App.js"] --> Nav["Navigation<br/>sticky bar · mobile drawer<br/>Recruiter Mode · UI sounds"]
     App --> H["Header<br/>Download Resume ▾"]
     App --> S["Skills Interface"]
     App --> C["Certification Vault"]
@@ -97,7 +99,7 @@ flowchart TD
 | Headings | Orbitron | Name, section titles |
 | Body | Roboto Mono | Everything you read |
 
-Buttons use a cyan-to-magenta gradient that reverses on hover. The background pulses, and the name flickers (`pulse` and `flicker` keyframes in `src/index.css`).
+Buttons use a cyan-to-magenta gradient that reverses on hover. The background pulses, and the name flickers (`pulse` and `flicker` keyframes in `src/index.css`). Recruiter Mode replaces that palette with navy, white, and clear borders. Motion is skipped automatically when the browser requests reduced motion.
 
 ## Getting started
 
@@ -108,7 +110,7 @@ npm install
 npm start
 ```
 
-Open http://localhost:3000.
+Open http://localhost:5173.
 
 To change the content, edit `src/data.js`. To swap the downloadable resume, replace `public/Joseph_Thompson_Resume.pdf` and `.docx`. The contact form's EmailJS service, template and public key are in `src/components/Contact.js`.
 
@@ -116,22 +118,24 @@ To change the content, edit `src/data.js`. To swap the downloadable resume, repl
 
 | Command | Description |
 | --- | --- |
-| `npm start` | Start the dev server on port 3000 |
-| `npm run build` | Build for production into `build/` |
-| `npm test` | Run tests with Jest |
+| `npm start` | Start the Vite dev server on port 5173 |
+| `npm run build` | Build for production into `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm test` | Run tests once with Vitest |
+| `npm run lint` | Lint the project with ESLint |
 
 ## Project structure
 
 ```
+index.html                 # Vite entry HTML
 public/
-├── index.html
 └── Joseph_Thompson_Resume.pdf / .docx   # Download Resume targets
 src/
-├── App.js               # Theme and section layout
+├── App.js               # Theme, Recruiter Mode, and section layout
 ├── data.js              # Resume content: experience, projects, education, certifications
-├── index.css            # Pulse, flicker and typing animations
+├── index.css            # Theme tokens, pulse, flicker, print, and reveal styles
 └── components/
-    ├── Navigation.js    # Sticky nav and mobile drawer
+    ├── Navigation.js    # Sticky nav, active section, Recruiter Mode, UI sounds
     ├── Header.js        # Name, title, resume download menu
     ├── Skills.js        # Skills Interface
     ├── Certifications.js

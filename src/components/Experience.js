@@ -1,4 +1,3 @@
-import React from 'react';
 import { Box, Typography, Divider } from '@mui/material';
 import WorkIcon from '@mui/icons-material/Work';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
@@ -10,7 +9,7 @@ function Experience() {
             <Typography
                 variant="h4"
                 gutterBottom
-                sx={{ textShadow: '0 0 5px #ff00e4', mb: 4 }}
+                sx={{ textShadow: 'var(--heading-glow)', mb: 4, color: 'var(--color-text)' }}
             >
                 Experience Matrix
             </Typography>
@@ -20,74 +19,72 @@ function Experience() {
                     sx={{
                         mb: 4,
                         p: 3,
-                        background: 'rgba(26, 35, 50, 0.8)',
-                        borderLeft: '4px solid #00e5ff',
+                        background: 'var(--color-paper-translucent)',
+                        borderLeft: '4px solid var(--color-primary)',
+                        border: '1px solid var(--color-border-muted)',
                         transition: 'all 0.3s',
                         '&:hover': {
-                            background: 'rgba(26, 35, 50, 1)',
-                            borderLeftColor: '#ff00e4',
+                            background: 'var(--color-paper)',
+                            borderLeftColor: 'var(--color-secondary)',
                         },
                         '& ul': {
                             paddingLeft: '20px',
-                            color: '#b0bec5',
+                            color: 'var(--color-text-secondary)',
                         },
                         '& li': {
                             marginBottom: '8px',
                         },
                     }}
                 >
-                    {/* Company Header */}
                     <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                        <WorkIcon sx={{ color: '#00e5ff', mr: 1 }} />
+                        <WorkIcon sx={{ color: 'var(--color-primary)', mr: 1 }} />
                         <Box sx={{ flex: 1 }}>
-                            <Typography variant="h5" sx={{ color: '#00e5ff', fontWeight: 'bold' }}>
+                            <Typography variant="h5" sx={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>
                                 {company.company}
                             </Typography>
-                            <Typography color="textSecondary" sx={{ fontSize: '0.9rem' }}>
+                            <Typography sx={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)' }}>
                                 {company.location} • {company.totalPeriod}
                             </Typography>
                         </Box>
                     </Box>
 
-                    {/* Positions */}
                     {company.positions.map((position, positionIndex) => (
                         <Box key={positionIndex}>
                             {positionIndex > 0 && (
-                                <Divider 
-                                    sx={{ 
-                                        my: 2, 
-                                        borderColor: 'rgba(0, 229, 255, 0.2)',
-                                    }} 
+                                <Divider
+                                    sx={{
+                                        my: 2,
+                                        borderColor: 'var(--color-border-muted)',
+                                    }}
                                 />
                             )}
                             <Box sx={{ pl: 4 }}>
                                 <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                                     {company.positions.length > 1 && (
-                                        <TrendingUpIcon 
-                                            sx={{ 
-                                                color: '#ff00e4', 
-                                                mr: 1, 
-                                                fontSize: '1.2rem' 
-                                            }} 
+                                        <TrendingUpIcon
+                                            sx={{
+                                                color: 'var(--color-secondary)',
+                                                mr: 1,
+                                                fontSize: '1.2rem'
+                                            }}
                                         />
                                     )}
-                                    <Typography 
-                                        variant="h6" 
-                                        sx={{ 
-                                            color: company.positions.length > 1 ? '#ff00e4' : '#00e5ff',
+                                    <Typography
+                                        variant="h6"
+                                        sx={{
+                                            color: company.positions.length > 1 ? 'var(--color-secondary)' : 'var(--color-primary)',
                                             fontWeight: 'bold'
                                         }}
                                     >
                                         {position.title}
                                     </Typography>
                                 </Box>
-                                <Typography 
-                                    color="secondary" 
-                                    sx={{ pl: company.positions.length > 1 ? 4 : 0, mb: 1 }}
+                                <Typography
+                                    sx={{ pl: company.positions.length > 1 ? 4 : 0, mb: 1, color: 'var(--color-secondary)' }}
                                 >
                                     {position.period}
                                 </Typography>
-                                <Box sx={{ pl: company.positions.length > 1 ? 4 : 0 }}>
+                                <Box sx={{ pl: company.positions.length > 1 ? 4 : 0, color: 'var(--color-text)' }}>
                                     {position.description}
                                 </Box>
                             </Box>
