@@ -32,4 +32,10 @@ beforeEach(() => {
     localStorage.clear();
     document.documentElement.dataset.theme = 'cyberpunk';
     document.documentElement.dataset.reducedMotion = 'false';
+    Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        value: {
+            writeText: async () => {},
+        },
+    });
 });

@@ -195,10 +195,13 @@ html[data-reduced-motion='true'] .flicker-name,
     text-shadow: none !important;
     animation: none !important;
     background-image: none !important;
+    color: #111111 !important;
+    background-color: transparent !important;
   }
 
   .print-root {
     color: #111111 !important;
+    background: #ffffff !important;
   }
 
   a {
@@ -209,5 +212,28 @@ html[data-reduced-motion='true'] .flicker-name,
   .print-section {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .filter-banner,
+  .experience-toggle,
+  .resume-preview-dialog,
+  .MuiDialog-root {
+    display: none !important;
+  }
+
+  .experience-role,
+  .project-card,
+  .filter-miss {
+    display: block !important;
+    opacity: 1 !important;
+  }
+
+  .experience-highlights,
+  .experience-highlights .MuiCollapse-wrapper,
+  .experience-highlights .MuiCollapse-wrapperInner {
+    height: auto !important;
+    min-height: 0 !important;
+    visibility: visible !important;
+    overflow: visible !important;
   }
 }

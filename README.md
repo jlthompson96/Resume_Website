@@ -13,7 +13,7 @@
 
 # Cyber Portfolio
 
-My resume, reimagined as a cyberpunk terminal. Neon cyan and magenta on a deep-space background, Orbitron headings that flicker like a failing sign, and glowing cards that lift on hover. It covers my skills, certifications, experience, education and projects. You can download the resume as PDF or Word, or send me a message straight from the page.
+My resume, reimagined as a cyberpunk terminal. Neon cyan and magenta on a deep-space background, Orbitron headings that flicker like a failing sign, and glowing cards that lift on hover. It covers my skills, certifications, experience, education and projects. You can preview or download the resume as PDF or Word, copy contact links, filter work by skill, or send me a message straight from the page.
 
 **Live site:** https://josephlthompson.com
 
@@ -27,14 +27,14 @@ My resume, reimagined as a cyberpunk terminal. Neon cyan and magenta on a deep-s
   <img src="docs/assets/sections.svg" alt="Site sections: Header, Skills Interface, Certification Vault, Experience Matrix, Knowledge Core, Project Grid, Transmission Hub and Neural Network" width="100%">
 </p>
 
-- **Header.** My name in flickering neon, my title, and a **Download Resume** menu offering the PDF or the Word document.
-- **Skills Interface.** Gradient chips with brand icons for Java, React.js, Spring, Oracle DB, MongoDB, Kubernetes, OpenShift, Jenkins, GitHub Actions, Harness, Splunk and Generative AI. Each chip has a tooltip and links to that technology's docs.
+- **Header.** My name in flickering neon, my title, a **Preview Resume** dialog with the PDF inline, and a **Download Resume** menu offering the PDF or the Word document.
+- **Skills Interface.** Gradient chips with brand icons for Java, React.js, Spring, Oracle DB, MongoDB, Kubernetes, OpenShift, Jenkins, GitHub Actions, Harness, Splunk and Generative AI. Click a chip to filter matching experience and projects; the arrow opens that technology's docs.
 - **Certification Vault.** Certifications with a link to each credential. Currently Microsoft Certified: Azure Fundamentals (AZ-900).
-- **Experience Matrix.** Every role, grouped by company, with dates and highlights: Wells Fargo (Senior Software Engineer, Software Engineer, Technology Analyst) and Greenway Chemical Systems & Services (IT Systems Administrator).
+- **Experience Matrix.** A vertical career timeline with per-role tech tags and expandable highlights: Wells Fargo (Senior Software Engineer, Software Engineer, Technology Analyst) and Greenway Chemical Systems & Services (IT Systems Administrator).
 - **Knowledge Core.** B.A. in Computer Science from UNC Charlotte, including the 9erPark capstone.
 - **Project Grid.** Glowing cards for ATLAS, HolocronAI, Space Exploration, 9erPark and BullRun, each with its tech stack and a GitHub link.
-- **Transmission Hub.** A contact form that emails me directly through EmailJS. No backend needed.
-- **Neural Network.** LinkedIn and GitHub.
+- **Transmission Hub.** A contact form that emails me directly through EmailJS, plus one-click copy buttons for email, LinkedIn, and GitHub. No backend needed.
+- **Neural Network.** LinkedIn, GitHub, and email, each with a copy button.
 
 A sticky navigation bar jumps to any section and highlights the section currently in view. On phones it collapses into a slide-out drawer.
 
@@ -75,16 +75,17 @@ flowchart TD
     D[("src/data.js<br/>experiences · projects<br/>education · certifications")]
     T["MUI theme<br/>Cyberpunk or Recruiter Mode"]
     App["App.js"] --> Nav["Navigation<br/>sticky bar · mobile drawer<br/>Recruiter Mode · UI sounds"]
-    App --> H["Header<br/>Download Resume ▾"]
-    App --> S["Skills Interface"]
+    App --> H["Header<br/>Preview Resume · Download Resume ▾"]
+    App --> S["Skills Interface<br/>click to filter"]
     App --> C["Certification Vault"]
-    App --> E["Experience Matrix"]
+    App --> E["Experience Matrix<br/>timeline · tags · highlights"]
     App --> K["Knowledge Core"]
     App --> P["Project Grid"]
-    App --> X["Transmission Hub"]
-    App --> N["Neural Network"]
+    App --> X["Transmission Hub<br/>copy links"]
+    App --> N["Neural Network<br/>copy links"]
     T -.-> App
     D --> C & E & K & P
+    S -- "selected skills" --> E & P
     H -- "PDF / DOCX" --> PUB["public/Joseph_Thompson_Resume.*"]
     X -- "emailjs.send()" --> EJ["📨 EmailJS → my inbox"]
 ```
@@ -136,14 +137,17 @@ src/
 ├── index.css            # Theme tokens, pulse, flicker, print, and reveal styles
 └── components/
     ├── Navigation.js    # Sticky nav, active section, Recruiter Mode, UI sounds
-    ├── Header.js        # Name, title, resume download menu
-    ├── Skills.js        # Skills Interface
+    ├── Header.js        # Name, title, resume preview and download menu
+    ├── Skills.js        # Skills Interface and click-to-filter chips
     ├── Certifications.js
-    ├── Experience.js
+    ├── Experience.js    # Career timeline, tech tags, expandable highlights
     ├── Education.js
     ├── Projects.js
-    ├── Contact.js       # Transmission Hub (EmailJS)
-    └── SocialLinks.js   # Neural Network
+    ├── Contact.js       # Transmission Hub (EmailJS) and copy links
+    ├── SocialLinks.js   # Neural Network and copy links
+    ├── FilterBanner.js  # Active skill-filter summary
+    ├── ContactLinks.js  # Shared email / LinkedIn / GitHub copy rows
+    └── CopyButton.js    # One-click copy with Copied! feedback
 ```
 
 ## Acknowledgments

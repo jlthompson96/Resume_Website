@@ -65,6 +65,10 @@ export const cyberpunkTheme = createTheme({
                     '&:hover': {
                         background: 'linear-gradient(45deg, #ff00e4, #00e5ff)',
                     },
+                    '&.Mui-disabled': {
+                        background: 'rgba(0, 229, 255, 0.18)',
+                        color: 'rgba(255, 255, 255, 0.72)',
+                    },
                 },
             },
         },
@@ -138,6 +142,10 @@ export const recruiterTheme = createTheme({
                     '&:hover': {
                         background: '#1e3a5f',
                         boxShadow: 'none',
+                    },
+                    '&.Mui-disabled': {
+                        background: '#d9e3ef',
+                        color: '#0f2744',
                     },
                 },
             },
