@@ -78,6 +78,18 @@ export const experiences = [
 
 export const projects = [
     {
+        name: 'ATLAS',
+        description: "A single-user, privacy-first voice assistant with a cinematic HUD. A Raspberry Pi 5 holds all secrets while a Windows desktop runs a local LLM over WireGuard, with no cloud speech, hosted LLM, or telemetry.",
+        technologies: ['Python 3.13', 'Svelte', 'TypeScript', 'Vite', 'Raspberry Pi 5', 'WireGuard', 'LM Studio', 'SQLite'],
+        github: 'https://github.com/jlthompson96/ATLAS',
+    },
+    {
+        name: 'HolocronAI',
+        description: "A Star Wars–themed chat client for locally hosted LLMs that runs entirely in the browser with no backend.",
+        technologies: ['React 19', 'TypeScript', 'Vite', 'CSS', 'LM Studio', 'Ollama'],
+        github: 'https://github.com/jlthompson96/HolocronAI',
+    },
+    {
         name: 'Space Exploration',
         description: "A web app to show various data provided by NASA's various publicly available APIs.",
         technologies: ['React', 'Node.js', 'Axios', 'NASA API', 'Material UI'],
