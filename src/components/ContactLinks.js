@@ -10,6 +10,7 @@ const items = [
         key: 'email',
         label: 'Email',
         value: contactLinks.email,
+        display: contactLinks.email,
         href: `mailto:${contactLinks.email}`,
         icon: <EmailIcon />,
     },
@@ -17,6 +18,7 @@ const items = [
         key: 'linkedin',
         label: 'LinkedIn',
         value: contactLinks.linkedin,
+        display: 'linkedin.com/in/joseph-l-thompson',
         href: contactLinks.linkedin,
         icon: <LinkedInIcon />,
     },
@@ -24,6 +26,7 @@ const items = [
         key: 'github',
         label: 'GitHub',
         value: contactLinks.github,
+        display: 'github.com/jlthompson96',
         href: contactLinks.github,
         icon: <GitHubIcon />,
     },
@@ -45,14 +48,15 @@ function ContactLinks({ compact = false }) {
                     key={item.key}
                     sx={{
                         display: 'flex',
-                        flexWrap: 'wrap',
+                        flexWrap: { xs: 'wrap', sm: 'nowrap' },
                         alignItems: 'center',
                         justifyContent: compact ? 'space-between' : 'center',
                         gap: 1,
-                        width: compact ? '100%' : 'auto',
+                        width: '100%',
+                        maxWidth: 640,
                     }}
                 >
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0, flex: 1 }}>
                         <Box sx={{ color: 'var(--color-primary)', display: 'flex' }}>{item.icon}</Box>
                         <Link
                             href={item.href}
@@ -61,10 +65,10 @@ function ContactLinks({ compact = false }) {
                             underline="hover"
                             sx={{
                                 color: 'var(--color-text)',
-                                wordBreak: 'break-all',
+                                overflowWrap: 'anywhere',
                             }}
                         >
-                            {item.value}
+                            {item.display}
                         </Link>
                     </Box>
                     <CopyButton value={item.value} label={item.label} />

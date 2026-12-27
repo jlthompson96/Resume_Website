@@ -47,7 +47,7 @@ function CopyButton({ value, label }) {
             onClick={handleCopy}
             startIcon={copied ? <CheckIcon /> : <ContentCopyIcon />}
             aria-label={copied ? `${label} copied` : `Copy ${label}`}
-            sx={{ minWidth: 0, px: 1.25 }}
+            sx={{ minWidth: 0, px: 1.25, flexShrink: 0 }}
         >
             {copied ? 'Copied!' : 'Copy'}
         </Button>

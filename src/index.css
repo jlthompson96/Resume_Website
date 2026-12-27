@@ -195,10 +195,13 @@ html[data-reduced-motion='true'] .flicker-name,
     text-shadow: none !important;
     animation: none !important;
     background-image: none !important;
+    color: #111111 !important;
+    background-color: transparent !important;
   }
 
   .print-root {
     color: #111111 !important;
+    background: #ffffff !important;
   }
 
   a {

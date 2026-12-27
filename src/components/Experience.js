@@ -133,18 +133,35 @@ function Experience() {
                                     },
                                 }}
                             >
-                                <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 1 }}>
-                                    <WorkIcon sx={{ color: 'var(--color-primary)', mt: 0.4 }} />
-                                    <Box sx={{ flex: 1, minWidth: 0 }}>
-                                        <Typography variant="h6" sx={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>
-                                            {role.title}
-                                        </Typography>
-                                        <Typography sx={{ color: 'var(--color-secondary)' }}>
-                                            {role.company}
-                                        </Typography>
-                                        <Typography sx={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)' }}>
-                                            {role.location} • {role.period}
-                                        </Typography>
+                                <Box
+                                    sx={{
+                                        display: 'flex',
+                                        flexDirection: { xs: 'column', sm: 'row' },
+                                        alignItems: { xs: 'stretch', sm: 'flex-start' },
+                                        gap: 1,
+                                        mb: 1,
+                                    }}
+                                >
+                                    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, flex: 1, minWidth: 0 }}>
+                                        <WorkIcon sx={{ color: 'var(--color-primary)', mt: 0.4, flexShrink: 0 }} />
+                                        <Box sx={{ flex: 1, minWidth: 0 }}>
+                                            <Typography
+                                                variant="h6"
+                                                sx={{
+                                                    color: 'var(--color-primary)',
+                                                    fontWeight: 'bold',
+                                                    overflowWrap: 'anywhere',
+                                                }}
+                                            >
+                                                {role.title}
+                                            </Typography>
+                                            <Typography sx={{ color: 'var(--color-secondary)' }}>
+                                                {role.company}
+                                            </Typography>
+                                            <Typography sx={{ fontSize: '0.9rem', color: 'var(--color-text-secondary)' }}>
+                                                {role.location} • {role.period}
+                                            </Typography>
+                                        </Box>
                                     </Box>
                                     <Button
                                         className="no-print experience-toggle"
@@ -152,6 +169,7 @@ function Experience() {
                                         onClick={() => toggleRole(role.id)}
                                         aria-expanded={expanded}
                                         aria-controls={highlightsId}
+                                        sx={{ alignSelf: { xs: 'flex-start', sm: 'center' }, flexShrink: 0 }}
                                         endIcon={
                                             <ExpandMoreIcon
                                                 sx={{
