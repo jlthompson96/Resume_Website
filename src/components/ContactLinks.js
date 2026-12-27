@@ -39,7 +39,7 @@ function ContactLinks({ compact = false }) {
             sx={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 1.25,
+                gap: 2,
                 alignItems: compact ? 'stretch' : 'center',
             }}
         >
@@ -48,8 +48,9 @@ function ContactLinks({ compact = false }) {
                     key={item.key}
                     sx={{
                         display: 'flex',
-                        flexWrap: { xs: 'wrap', sm: 'nowrap' },
-                        alignItems: 'center',
+                        flexDirection: { xs: 'column', sm: 'row' },
+                        flexWrap: 'nowrap',
+                        alignItems: { xs: 'stretch', sm: 'center' },
                         justifyContent: compact ? 'space-between' : 'center',
                         gap: 1,
                         width: '100%',
@@ -65,7 +66,7 @@ function ContactLinks({ compact = false }) {
                             underline="hover"
                             sx={{
                                 color: 'var(--color-text)',
-                                overflowWrap: 'anywhere',
+                                overflowWrap: 'break-word',
                             }}
                         >
                             {item.display}
