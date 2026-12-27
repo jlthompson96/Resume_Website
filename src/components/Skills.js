@@ -1,20 +1,19 @@
-// src/components/Skills.js
 import { Box, Typography, Chip, Tooltip } from '@mui/material';
 import TerminalIcon from '@mui/icons-material/Terminal';
-import { FaJava } from 'react-icons/fa'; // Keep Java from Font Awesome
-import { 
+import { FaJava } from 'react-icons/fa';
+import {
     SiReact, 
     SiSpring, 
-    SiOracle, 
-    SiMongodb, 
-    SiKubernetes, 
-    SiRedhatopenshift, 
-    SiJenkins, 
-    SiGithubactions, 
+    SiMongodb,
+    SiKubernetes,
+    SiRedhatopenshift,
+    SiJenkins,
+    SiGithubactions,
     SiSplunk,
-    SiRocket,
-    SiOpenai 
+    SiRocket
 } from 'react-icons/si';
+import { GrOracle } from 'react-icons/gr';
+import { TbBrandOpenai } from 'react-icons/tb';
 
 const skills = [
     {
@@ -38,7 +37,7 @@ const skills = [
     {
         name: 'Oracle DB',
         url: 'https://docs.oracle.com/en/database/',
-        icon: <SiOracle />,
+        icon: <GrOracle />,
         tooltip: 'Enterprise database management expertise',
     },
     {
@@ -86,7 +85,7 @@ const skills = [
     {
         name: 'Generative AI',
         url: 'https://openai.com/research/generative-models',
-        icon: <SiOpenai />,
+        icon: <TbBrandOpenai />,
         tooltip: 'Exploring AI-driven development',
     }
 ];
@@ -95,10 +94,10 @@ function Skills() {
     return (
         <Box sx={{ py: 6 }}>
             <Box sx={{ display: 'flex', alignItems: 'center', mb: 4 }}>
-                <TerminalIcon sx={{ color: '#00e5ff', fontSize: 40, mr: 1 }} />
+                <TerminalIcon sx={{ color: 'var(--color-primary)', fontSize: 40, mr: 1 }} />
                 <Typography
                     variant="h4"
-                    sx={{ textShadow: '0 0 5px #ff00e4' }}
+                    sx={{ textShadow: 'var(--heading-glow)', color: 'var(--color-text)' }}
                 >
                     Skills Interface
                 </Typography>
@@ -106,11 +105,11 @@ function Skills() {
             <Box
                 sx={{
                     p: 3,
-                    background: '#1a2332',
-                    border: '2px solid #00e5ff',
-                    boxShadow: '0 0 15px rgba(0, 229, 255, 0.5)',
-                    fontFamily: "'Roboto Mono', monospace",
-                    color: '#00e5ff',
+                    background: 'var(--color-paper)',
+                    border: '2px solid var(--color-border)',
+                    boxShadow: 'var(--card-glow)',
+                    fontFamily: 'inherit',
+                    color: 'var(--color-primary)',
                 }}
             >
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
@@ -125,16 +124,17 @@ function Skills() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 sx={{
-                                    background: 'linear-gradient(45deg, #00e5ff, #ff00e4)',
-                                    color: '#0a0e17',
-                                    fontFamily: "'Roboto Mono', monospace",
+                                    background: 'var(--chip-bg)',
+                                    color: 'var(--chip-color)',
+                                    fontFamily: 'inherit',
+                                    border: '1px solid var(--color-border)',
                                     '&:hover': {
-                                        background: 'linear-gradient(45deg, #ff00e4, #00e5ff)',
-                                        boxShadow: '0 0 10px rgba(0, 229, 255, 0.8)',
+                                        background: 'var(--chip-bg-hover)',
+                                        boxShadow: 'var(--card-hover-glow)',
                                     },
                                     transition: 'all 0.3s',
                                     '& .MuiChip-icon': {
-                                        color: '#0a0e17',
+                                        color: 'var(--chip-color)',
                                     },
                                 }}
                             />

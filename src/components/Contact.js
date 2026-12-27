@@ -1,12 +1,13 @@
-// src/components/Contact.js
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Box, Typography, TextField, Button } from '@mui/material';
 import emailjs from '@emailjs/browser';
+import { useAppPreferences } from '../context/AppPreferencesContext';
 
 function Contact() {
     const [sending, setSending] = useState(false);
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
     const [status, setStatus] = useState('');
+    const { motionEnabled } = useAppPreferences();
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -25,7 +26,7 @@ function Contact() {
             .then((response) => {
                 console.log('SUCCESS!', response.status, response.text);
                 setStatus('Transmission sent successfully!');
-                setFormData({ name: '', email: '', message: '' }); // Reset form
+                setFormData({ name: '', email: '', message: '' });
             })
             .catch((error) => {
                 console.error('FAILED...', error);
@@ -41,14 +42,21 @@ function Contact() {
             <Typography
                 variant="h4"
                 gutterBottom
-                sx={{ textShadow: '0 0 5px #ff00e4', mb: 4 }}
+                sx={{ textShadow: 'var(--heading-glow)', mb: 4, color: 'var(--color-text)' }}
             >
                 Transmission Hub
             </Typography>
             <Box
                 component="form"
+                className="contact-form"
                 onSubmit={handleSubmit}
-                sx={{ maxWidth: 500, mx: 'auto', p: 3, border: '1px solid #00e5ff' }}
+                sx={{
+                    maxWidth: 500,
+                    mx: 'auto',
+                    p: 3,
+                    border: '1px solid var(--color-border)',
+                    background: 'var(--color-paper)',
+                }}
             >
                 <TextField
                     label="Name"
@@ -85,10 +93,11 @@ function Contact() {
                 </Button>
                 {status && (
                     <Typography
+                        className="status-pulse"
                         sx={{
                             mt: 2,
-                            color: status.includes('Error') ? '#ff00e4' : '#00e5ff',
-                            animation: 'pulse 1s infinite',
+                            color: status.includes('Error') ? 'var(--color-secondary)' : 'var(--color-primary)',
+                            animation: motionEnabled ? 'pulse 1s infinite' : 'none',
                         }}
                     >
                         {status}

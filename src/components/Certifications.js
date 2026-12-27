@@ -1,4 +1,3 @@
-import React from 'react';
 import { Box, Typography, Link } from '@mui/material';
 import VerifiedIcon from '@mui/icons-material/Verified';
 import CloudQueueIcon from '@mui/icons-material/CloudQueue';
@@ -10,7 +9,7 @@ function Certifications() {
             <Typography
                 variant="h4"
                 gutterBottom
-                sx={{ textShadow: '0 0 5px #ff00e4', mb: 4 }}
+                sx={{ textShadow: 'var(--heading-glow)', mb: 4, color: 'var(--color-text)' }}
             >
                 Certification Vault
             </Typography>
@@ -21,23 +20,24 @@ function Certifications() {
                     sx={{
                         mb: 3,
                         p: 3,
-                        background: 'rgba(26, 35, 50, 0.8)',
-                        borderLeft: '4px solid #00e5ff',
+                        background: 'var(--color-paper-translucent)',
+                        borderLeft: '4px solid var(--color-primary)',
+                        border: '1px solid var(--color-border-muted)',
                         transition: 'all 0.3s',
                         '&:hover': {
-                            background: 'rgba(26, 35, 50, 1)',
-                            borderLeftColor: '#ff00e4',
+                            background: 'var(--color-paper)',
+                            borderLeftColor: 'var(--color-secondary)',
                         },
                     }}
                 >
                     <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                         <CloudQueueIcon sx={{ color: '#0078d4', mr: 1 }} />
-                        <VerifiedIcon sx={{ color: '#00e5ff', mr: 1 }} />
-                        <Typography variant="h6" sx={{ color: '#00e5ff', fontWeight: 'bold' }}>
+                        <VerifiedIcon sx={{ color: 'var(--color-primary)', mr: 1 }} />
+                        <Typography variant="h6" sx={{ color: 'var(--color-primary)', fontWeight: 'bold' }}>
                             {cert.name}
                         </Typography>
                     </Box>
-                    <Typography color="secondary" sx={{ mb: 1 }}>
+                    <Typography sx={{ mb: 1, color: 'var(--color-secondary)' }}>
                         {cert.issuer}
                     </Typography>
                     <Link
@@ -45,7 +45,7 @@ function Certifications() {
                         target="_blank"
                         rel="noopener noreferrer"
                         underline="hover"
-                        sx={{ color: '#b0bec5' }}
+                        sx={{ color: 'var(--color-text-secondary)' }}
                     >
                         View certification details
                     </Link>
